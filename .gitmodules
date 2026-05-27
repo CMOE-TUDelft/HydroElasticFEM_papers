@@ -1,0 +1,6 @@
+[submodule "HydroElasticFEM_Colomes2023"]
+	path = HydroElasticFEM_Colomes2023
+	url = https://github.com/CMOE-TUDelft/HydroElasticFEM_Colomes2023.jl
+[submodule "HydroElasticFEM_Colomes2023.jl"]
+	path = HydroElasticFEM_Colomes2023.jl
+	url = https://github.com/CMOE-TUDelft/HydroElasticFEM_Colomes2023.jl
