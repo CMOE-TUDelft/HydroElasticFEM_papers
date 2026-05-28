@@ -1,0 +1,37 @@
+name: Update Submodule
+
+on:
+  workflow_dispatch:
+    inputs:
+      submodule_name:
+        description: "Submodule path to update (for example: HydroElasticFEM_Colomes2023.jl)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update_submodule:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Update submodule to remote head
+        run: git submodule update --remote -- "${{ inputs.submodule_name }}"
+
+      - name: Commit and push updated submodule pin
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ inputs.submodule_name }}"
+
+          if git diff --cached --quiet; then
+            echo "No submodule pin changes to commit"
+            exit 0
+          fi
+
+          git commit -m "chore: bump ${{ inputs.submodule_name }} submodule pin"
+          git push
